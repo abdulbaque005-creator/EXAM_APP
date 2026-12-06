@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Exam Week Without the Crash — Student Study &amp; Routine Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Left / Top Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 4C9.373 4 4 9.373 4 16s5.373 12 12 12 12-5.373 12-12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M11 16.5l3.2 3.2L22 11.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="25" cy="7" r="2.5" fill="var(--accent-warm)"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-title">SteadyWeek</span>
+          <span class="brand-sub">Exam Week Without the Crash</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist" aria-label="Workspace views">
+        <button id="tab-today" class="nav-btn is-active" role="tab" aria-selected="true" aria-controls="view-today" data-view="today">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span>Today’s Anchor</span>
+        </button>
+
+        <button id="tab-planner" class="nav-btn" role="tab" aria-selected="false" aria-controls="view-planner" data-view="planner">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span>Exam Week Plan</span>
+        </button>
+
+        <button id="tab-reflect" class="nav-btn" role="tab" aria-selected="false" aria-controls="view-reflect" data-view="reflect">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/>
+            <path d="m19 9-5 5-4-4-3 3"/>
+          </svg>
+          <span>Balance &amp; Review</span>
+        </button>
+
+        <button id="tab-blueprint" class="nav-btn" role="tab" aria-selected="false" aria-controls="view-blueprint" data-view="blueprint">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <span>Design Blueprint</span>
+        </button>
+      </nav>
+
+      <!-- Student Profile Pill & Quick Tools -->
+      <div class="sidebar-footer">
+        <div class="persona-mini">
+          <div class="persona-avatar" aria-hidden="true">PS</div>
+          <div class="persona-meta">
+            <strong id="sidebar-student-name">Pirzada Salman</strong>
+            <span id="sidebar-student-meta">2nd Year • Hostel</span>
+          </div>
+          <button type="button" class="icon-btn" id="btn-open-settings" title="Customize student profile, mess timings &amp; sleep target" aria-label="Routine settings">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-actions">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-calm-reset">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+              <line x1="9" y1="9" x2="9.01" y2="9"/>
+              <line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+            2-Min Calm Reset
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-print-sheet">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Print Paper Sheet
+          </button>
+        </div>
+
+        <div class="theme-block">
+          <span class="theme-label">Theme</span>
+          <div class="theme-switcher-grid" role="group" aria-label="Color theme switcher">
+            <button type="button" class="theme-option is-active" data-theme-choice="light">
+              <span class="theme-swatch swatch-light" aria-hidden="true"></span>
+              <span>Light</span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="dark">
+              <span class="theme-swatch swatch-dark" aria-hidden="true"></span>
+              <span>Simple Dark</span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="dracula">
+              <span class="theme-swatch swatch-dracula" aria-hidden="true"></span>
+              <span>Dracula</span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="night-owl">
+              <span class="theme-swatch swatch-night-owl" aria-hidden="true"></span>
+              <span>Night Owl</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main id="main-content" class="main-content">
+      <!-- Top Contextual Banner -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <p class="eyebrow" id="today-date-label">Sunday, Dec 6 • Exam Week Mode</p>
+          <h1 class="page-heading" id="greeting-heading">Keep today steady, Pirzada</h1>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Next Exam Pill -->
+          <div class="exam-pill" id="next-exam-pill" role="status">
+            <span class="exam-pill-dot" aria-hidden="true"></span>
+            <span id="next-exam-text">Next exam: Loading…</span>
+          </div>
+
+          <!-- Routine Health Score -->
+          <div class="balance-badge" title="Daily routine anchors balanced (Meals, Water, Breaks, Sleep)">
+            <span class="balance-label">Routine Balance</span>
+            <strong id="routine-balance-score">0/4</strong>
+          </div>
+        </div>
+      </header>
+
+      <!-- Gentle Supportive Mantra Strip (Slide 12 / 16) -->
+      <section class="flow-strip" aria-label="Daily Routine Flow">
+        <div class="flow-steps" id="flow-steps">
+          <button type="button" class="flow-chip is-done" data-flow="open"><span>1</span> Open</button>
+          <button type="button" class="flow-chip is-active" data-flow="prioritize"><span>2</span> Prioritize</button>
+          <button type="button" class="flow-chip" data-flow="anchors"><span>3</span> Check Anchors</button>
+          <button type="button" class="flow-chip" data-flow="track"><span>4</span> Track</button>
+          <button type="button" class="flow-chip" data-flow="adjust"><span>5</span> Adjust</button>
+          <button type="button" class="flow-chip" data-flow="reflect"><span>6</span> Reflect</button>
+        </div>
+        <p class="mantra-note">
+          “A missed checkbox is a cue to adjust—not a failure.”
+        </p>
+      </section>
+
+      <!-- VIEW 1: TODAY'S ANCHOR DASHBOARD -->
+      <section id="view-today" class="view-panel is-active" role="tabpanel" aria-labelledby="tab-today">
+        <!-- Back-to-back exam alert (dynamically shown when exams are within 1 day) -->
+        <div class="alert-banner" id="consecutive-exam-banner" hidden>
+          <div class="alert-icon" aria-hidden="true">!</div>
+          <div class="alert-body">
+            <strong>Back-to-back exams detected</strong>
+            <p id="consecutive-exam-msg">Two exams are on consecutive days. Split revision into alternating 50–10 slots and protect at least 6.5–7 hours of sleep tonight.</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-banner-breathe">Calm Reset</button>
+        </div>
+
+        <!-- Section A: Routine Habits (Explicitly separated from Study Tasks per Slide 15) -->
+        <div class="section-header">
+          <div>
+            <h2>Daily Routine Anchors</h2>
+            <p class="section-sub">Keep these visible alongside revision—never sacrifice basic fuel for one extra page.</p>
+          </div>
+          <span class="pill-tag">Separated from study load</span>
+        </div>
+
+        <div class="anchors-grid">
+          <!-- 1. Hydration Card (Extra visible per Slide 15) -->
+          <article class="card anchor-card anchor-water" aria-label="Hydration tracker">
+            <div class="card-top">
+              <div class="icon-badge badge-water" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="card-kicker">Hydration Cue</span>
+                <h3 class="card-title">Water Intake</h3>
+              </div>
+              <label class="switch-mini" title="Gentle 45-min water nudge during study">
+                <input type="checkbox" id="toggle-water-nudge" checked />
+                <span>Nudge</span>
+              </label>
+            </div>
+
+            <div class="water-visual">
+              <div class="ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 92 92" width="92" height="92" aria-hidden="true">
+                  <circle class="ring-bg" cx="46" cy="46" r="38" />
+                  <circle class="ring-fill" id="water-ring-fill" cx="46" cy="46" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76" />
+                </svg>
+                <div class="ring-center">
+                  <strong id="water-glasses-count">0</strong>
+                  <span>/ <span id="water-goal-count">8</span></span>
+                </div>
+              </div>
+              <div class="water-info">
+                <p class="water-ml"><strong id="water-ml-count">0 ml</strong> of 2,000 ml</p>
+                <p class="helper-text" id="water-tip-text">Keep your bottle within arm’s reach on your desk.</p>
+                <div class="water-btns">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-add-water">+1 Glass (250ml)</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-sub-water" aria-label="Remove one glass">−1</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Hostel Mess & Meals Card -->
+          <article class="card anchor-card anchor-meals" aria-label="Meals and hostel mess tracker">
+            <div class="card-top">
+              <div class="icon-badge badge-meal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+                </svg>
+              </div>
+              <div>
+                <span class="card-kicker">Hostel Mess &amp; Fuel</span>
+                <h3 class="card-title">Meals &amp; Quick Snacks</h3>
+              </div>
+              <span class="next-meal-chip" id="next-meal-chip">Dinner 19:30</span>
+            </div>
+
+            <ul class="meal-list" id="meal-list">
+              <!-- Populated by JS -->
+            </ul>
+
+            <p class="helper-text meal-note">
+              In a rush before an 8 AM class? Keep biscuits or dry fruits handy to prevent afternoon dizziness.
+            </p>
+          </article>
+
+          <!-- 3. Sleep & Wind-Down Guardrail Card -->
+          <article class="card anchor-card anchor-sleep" aria-label="Sleep and bedtime wind-down">
+            <div class="card-top">
+              <div class="icon-badge badge-sleep" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="card-kicker">Sleep Protection</span>
+                <h3 class="card-title">Night Wind-Down</h3>
+              </div>
+              <span class="sleep-hours-chip" id="sleep-duration-chip">7.5 hrs planned</span>
+            </div>
+
+            <div class="sleep-times">
+              <label class="time-field">
+                <span>Bedtime</span>
+                <input type="time" id="input-bedtime" value="23:30" />
+              </label>
+              <label class="time-field">
+                <span>Wake</span>
+                <input type="time" id="input-waketime" value="07:00" />
+              </label>
+            </div>
+
+            <div class="winddown-checks" id="winddown-list">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="caffeine-row" title="Track tea/coffee cups so late caffeine does not disrupt sleep">
+              <span>Tea / Coffee today</span>
+              <div class="caffeine-controls">
+                <button type="button" class="conf-step-btn" id="btn-caf-sub" aria-label="Decrease tea or coffee count">−</button>
+                <span class="caffeine-count" id="caffeine-count">1</span>
+                <button type="button" class="conf-step-btn" id="btn-caf-add" aria-label="Increase tea or coffee count">+</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Section B: Study Engine (50-10 Focus Timer + Priority Tasks + Catch-Up Slot) -->
+        <div class="workspace-split">
+          <!-- Left: Adaptive 50-10 Study & Break Timer + Hostel Sound Mask -->
+          <article class="card focus-card" aria-label="Study and break timer">
+            <div class="card-top">
+              <div class="icon-badge badge-focus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <span class="card-kicker">Adaptive Study-Break Cycle</span>
+                <h3 class="card-title">Focus &amp; Break Timer</h3>
+              </div>
+              <div class="focus-card-actions-top">
+                <button type="button" class="task-mini-btn" id="btn-zen-toggle" aria-pressed="false" title="Hide everything except your timer and active task">Zen Mode</button>
+                <span class="mode-badge" id="timer-phase-badge">Focus Slot</span>
+              </div>
+            </div>
+
+            <div class="preset-pills" role="group" aria-label="Study cycle presets">
+              <button type="button" class="preset-btn is-active" data-study="50" data-break="10">50–10 Rule</button>
+              <button type="button" class="preset-btn" data-study="25" data-break="5">25–5 Light</button>
+              <button type="button" class="preset-btn" data-study="90" data-break="15">90–15 PYQ</button>
+            </div>
+
+            <div class="timer-display-wrap">
+              <div class="timer-clock" id="timer-display" aria-live="off">50:00</div>
+              <p class="timer-active-task">
+                Working on: <strong id="timer-task-label">Select a priority task →</strong>
+              </p>
+            </div>
+
+            <div class="timer-controls">
+              <button type="button" class="btn btn-primary" id="btn-timer-start">Start Focus</button>
+              <button type="button" class="btn btn-soft" id="btn-timer-break">Break Now</button>
+              <button type="button" class="btn btn-outline" id="btn-complete-active-task" title="Mark active task completed">Done Task</button>
+              <button type="button" class="btn btn-ghost" id="btn-timer-reset">Reset</button>
+            </div>
+
+            <div class="timer-stats-row">
+              <div>
+                <span class="stat-label">Slots Today</span>
+                <strong id="stat-slots-done">0 / 3</strong>
+              </div>
+              <div>
+                <span class="stat-label">Focus Time</span>
+                <strong id="stat-focus-mins">0 min</strong>
+              </div>
+              <div>
+                <span class="stat-label">Breaks Taken</span>
+                <strong id="stat-breaks-done">0</strong>
+              </div>
+            </div>
+
+            <!-- Hostel Distraction Sound Mask (Offline Web Audio) -->
+            <div class="audio-box">
+              <div class="audio-box-header">
+                <div>
+                  <strong>Hostel Noise Mask</strong>
+                  <span class="helper-text">Put on headphones to block corridor &amp; roommate noise</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline" id="btn-audio-toggle" aria-pressed="false">Off</button>
+              </div>
+              <div class="audio-presets" role="group" aria-label="Ambient sound choice">
+                <button type="button" class="sound-chip is-active" data-sound="brown">Warm Brown Noise</button>
+                <button type="button" class="sound-chip" data-sound="rain">Soft Rain</button>
+                <button type="button" class="sound-chip" data-sound="library">Quiet Library</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right: Priority Study Tasks + Flexible Catch-Up Slot -->
+          <div class="tasks-column">
+            <article class="card tasks-card" aria-label="Priority study tasks">
+              <div class="card-top">
+                <div>
+                  <span class="card-kicker">Keep it realistic (2–3 max)</span>
+                  <h3 class="card-title">Today’s Priority Tasks</h3>
+                </div>
+                <span class="pill-tag" id="priority-count-tag">0 / 3 active</span>
+              </div>
+
+              <form class="quick-add-form" id="form-add-task">
+                <input type="text" id="input-task-title" placeholder="e.g., Solve 2024 OS Previous Year Paper" required maxlength="90" aria-label="Task description" />
+                <select id="input-task-type" aria-label="Task category">
+                  <option value="PYQ">PYQ Practice</option>
+                  <option value="Revision">Key Revision</option>
+                  <option value="Concepts">Core Concepts</option>
+                  <option value="Notes">Quick Summary</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+              </form>
+
+              <div class="quick-presets-row" aria-label="One-tap common exam tasks">
+                <span class="helper-text">Quick add:</span>
+                <button type="button" class="quick-preset-chip" data-preset-title="Solve 1 Previous Year Paper (PYQ)" data-preset-cat="PYQ">+ PYQ Paper</button>
+                <button type="button" class="quick-preset-chip" data-preset-title="Revise 1-Page Formula / Definition Sheet" data-preset-cat="Notes">+ Formula Sheet</button>
+                <button type="button" class="quick-preset-chip" data-preset-title="45-Min Timed Mock & Error Check" data-preset-cat="Revision">+ Timed Mock</button>
+              </div>
+
+              <ul class="task-list" id="priority-task-list">
+                <!-- Populated by JS -->
+              </ul>
+            </article>
+
+            <!-- Flexible Catch-Up Slot (Slide 12 & 15) -->
+            <article class="card catchup-card" aria-label="Flexible catch-up slot">
+              <div class="card-top">
+                <div class="icon-badge badge-catchup" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="card-kicker">Flexible Recovery Buffer</span>
+                  <h3 class="card-title">Catch-Up Slot</h3>
+                </div>
+                <span class="helper-text">No guilt if a topic runs late</span>
+              </div>
+
+              <ul class="task-list catchup-list" id="catchup-task-list">
+                <!-- Populated by JS -->
+              </ul>
+            </article>
+
+            <!-- Quick Brain Dump: Doubts, Formulas & Reminders -->
+            <article class="card brain-dump-card" aria-label="Quick doubts and formula scratchpad">
+              <div class="card-top">
+                <div>
+                  <span class="card-kicker">Zero-Distraction Scratchpad</span>
+                  <h3 class="card-title">Quick Doubts &amp; Formulas</h3>
+                </div>
+                <span class="helper-text">Dump thoughts without leaving study</span>
+              </div>
+
+              <form class="quick-add-form" id="form-add-dump">
+                <input type="text" id="input-dump-text" placeholder="e.g., Ask roommate for OS Unit 3 deadlock notes / Banker’s algo" required maxlength="120" aria-label="Doubt or formula note" />
+                <select id="input-dump-tag" aria-label="Note type">
+                  <option value="Doubt">Doubt</option>
+                  <option value="Formula">Formula</option>
+                  <option value="Errand">Reminder</option>
+                </select>
+                <button type="submit" class="btn btn-soft btn-sm">Pin</button>
+              </form>
+
+              <ul class="dump-list" id="dump-list">
+                <!-- Populated by JS -->
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: EXAM WEEK PLANNER & TIMELINE -->
+      <section id="view-planner" class="view-panel" role="tabpanel" aria-labelledby="tab-planner" hidden>
+        <div class="section-header">
+          <div>
+            <h2>Exam Schedule &amp; Adaptive Day Map</h2>
+            <p class="section-sub">Plan 2–3 realistic study slots around classes, mess windows, and consecutive exam pressure.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-open-add-exam">+ Add Exam</button>
+        </div>
+
+        <div class="exam-cards-grid" id="exam-cards-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <article class="card gobag-card" aria-label="Exam-day essentials go-bag checklist">
+          <div class="card-top">
+            <div>
+              <span class="card-kicker">Morning-of-Exam Sanity Check</span>
+              <h3 class="card-title">Exam-Day Go-Bag Checklist</h3>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-gobag">Uncheck All</button>
+          </div>
+          <div class="gobag-grid" id="gobag-grid">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+
+        <div class="planner-split">
+          <article class="card timeline-card">
+            <div class="card-top">
+              <div>
+                <span class="card-kicker">Balanced Daily Rhythm</span>
+                <h3 class="card-title">Today’s Flexible Flow</h3>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-demo">Restore Sample Day</button>
+            </div>
+            <p class="helper-text">Built around 2–3 deep study slots, protected meal windows, and a late-afternoon catch-up buffer.</p>
+
+            <div class="timeline-list" id="daily-timeline-list">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+
+          <article class="card adjustment-card">
+            <div class="card-top">
+              <div>
+                <span class="card-kicker">CP5 Adjustment Notes</span>
+                <h3 class="card-title">Schedule Adjustments &amp; Hostel Tactics</h3>
+              </div>
+            </div>
+
+            <label class="field-stack">
+              <span>Notes for today’s plan adjustments</span>
+              <textarea id="input-adjustment-notes" rows="5" placeholder="e.g., OS Unit 3 took 20 mins longer, moved DBMS revision to the 6 PM catch-up slot. Kept dry fruits on desk before 8 AM class."></textarea>
+            </label>
+
+            <div class="tactics-box">
+              <h4>Quick Exam-Week Guardrails</h4>
+              <ul>
+                <li><strong>Dedicated self-study slot:</strong> Protect at least one 90-minute distraction-free block during daylight hours.</li>
+                <li><strong>Back-to-back exams:</strong> Alternate subjects in 50–10 slots instead of cramming one until 3 AM.</li>
+                <li><strong>Quick snacks:</strong> Keep light snacks (dry fruits, biscuits) if morning rush threatens breakfast.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 3: BALANCE & REFLECTION -->
+      <section id="view-reflect" class="view-panel" role="tabpanel" aria-labelledby="tab-reflect" hidden>
+        <div class="section-header">
+          <div>
+            <h2>Balance &amp; End-of-Day Reflection</h2>
+            <p class="section-sub">Step 6 of the User Flow: review today kindly and set up tomorrow in 60 seconds.</p>
+          </div>
+        </div>
+
+        <div class="reflect-grid">
+          <article class="card summary-metrics-card">
+            <div class="card-top">
+              <div>
+                <span class="card-kicker">Today at a Glance</span>
+                <h3 class="card-title">Routine Stability Snapshot</h3>
+              </div>
+            </div>
+
+            <div class="metric-bars" id="metric-bars">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="quote-callout">
+              <p>“The main challenge is keeping myself calm and consistent when there are multiple exams close to each other.”</p>
+              <span>— Pirzada Salman, Exam Week Routine Interview (26/10/26)</span>
+            </div>
+          </article>
+
+          <article class="card reflection-form-card">
+            <div class="card-top">
+              <div>
+                <span class="card-kicker">Step 6: Reflect &amp; Plan Tomorrow</span>
+                <h3 class="card-title">End-of-Day Check-In</h3>
+              </div>
+            </div>
+
+            <form id="form-reflection" class="reflection-form">
+              <div class="rating-group">
+                <span>Current Energy</span>
+                <div class="emoji-pills" data-rating-group="energy">
+                  <button type="button" class="rate-pill" data-val="1">Drained</button>
+                  <button type="button" class="rate-pill" data-val="2">Low</button>
+                  <button type="button" class="rate-pill is-selected" data-val="3">Steady</button>
+                  <button type="button" class="rate-pill" data-val="4">Good</button>
+                </div>
+              </div>
+
+              <div class="rating-group">
+                <span>Exam Stress Load</span>
+                <div class="emoji-pills" data-rating-group="stress">
+                  <button type="button" class="rate-pill" data-val="1">Calm</button>
+                  <button type="button" class="rate-pill is-selected" data-val="2">Manageable</button>
+                  <button type="button" class="rate-pill" data-val="3">High</button>
+                  <button type="button" class="rate-pill" data-val="4">Overwhelmed</button>
+                </div>
+              </div>
+
+              <label class="field-stack">
+                <span>What worked well today?</span>
+                <input type="text" id="input-reflect-win" placeholder="e.g., Followed the 50–10 rule and didn’t skip lunch" />
+              </label>
+
+              <label class="field-stack">
+                <span>Top priority for tomorrow morning</span>
+                <input type="text" id="input-reflect-tomorrow" placeholder="e.g., Revise Automata Unit 4 + keep water bottle on desk" />
+              </label>
+
+              <div class="reflect-actions">
+                <button type="submit" class="btn btn-primary">Save Today’s Review</button>
+                <button type="button" class="btn btn-soft" id="btn-carry-catchup">Carry Catch-Up Tasks to Tomorrow</button>
+              </div>
+            </form>
+
+            <div class="saved-reviews-wrap">
+              <h4>Recent Check-Ins</h4>
+              <ul class="review-history" id="review-history">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 4: DESIGN THINKING BLUEPRINT (PPT TRACEABILITY) -->
+      <section id="view-blueprint" class="view-panel" role="tabpanel" aria-labelledby="tab-blueprint" hidden>
+        <div class="section-header">
+          <div>
+            <h2>INT335 Behavioural-Design Blueprint</h2>
+            <p class="section-sub">How every interface element maps directly to Team P13’s Design Thinking research (CP3–CP6).</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-print-from-blueprint">Open Printable CP5 Sheet</button>
+        </div>
+
+        <div class="blueprint-grid">
+          <article class="card bp-card">
+            <span class="card-kicker">CP3 • Representative Persona</span>
+            <h3 class="card-title">Pirzada Salman (2nd Year • Hostel)</h3>
+            <p class="bp-copy">Interviewed on 26/10/26. Studies in 2–3 long slots using the 50–10 cycle, relies on headphones in the hostel, skips breakfast when rushed (causing afternoon dizziness), forgets water during deep focus, and drops to 4–5 hrs sleep before back-to-back exams.</p>
+          </article>
+
+          <article class="card bp-card">
+            <span class="card-kicker">CP4 • Concept Selection</span>
+            <h3 class="card-title">Idea 6: Exam-Week Routine Checklist</h3>
+            <p class="bp-copy">Selected for low friction, clarity, and adaptability. Translated digitally while preserving the printable A4 paper mode for distraction-free desk use.</p>
+          </article>
+
+          <article class="card bp-card">
+            <span class="card-kicker">CP5 • Improvement Loop Applied</span>
+            <h3 class="card-title">4 Prototype Refinements Built In</h3>
+            <ul class="bp-list">
+              <li><strong>Visible water cue:</strong> High-contrast hydration ring + 45-min gentle nudge.</li>
+              <li><strong>Separate habits from study:</strong> Distinct Routine Anchors row above Priority Tasks.</li>
+              <li><strong>Flexible catch-up slot:</strong> 1-click task shift without streak punishment.</li>
+              <li><strong>Generous notes &amp; review:</strong> Dedicated adjustment notes + end-of-day check-in.</li>
+            </ul>
+          </article>
+
+          <article class="card bp-card">
+            <span class="card-kicker">Project Team • LPU K4P25PN</span>
+            <h3 class="card-title">INT335 Design Thinking — Group P13</h3>
+            <div class="team-chips">
+              <span>Ab Baque</span>
+              <span>Bhavya</span>
+              <span>Abhay Kondal</span>
+              <span>Jiya Suteri</span>
+              <span>Parag Verma</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Live Announcement Region for Screen Readers & Gentle Toasts -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- DIALOG 1: 2-Minute Calm Breathing Reset -->
+  <dialog id="dialog-breathe" class="modal-dialog" aria-labelledby="breathe-title">
+    <div class="modal-head">
+      <div>
+        <span class="card-kicker">Stress Load Reset</span>
+        <h2 id="breathe-title">2-Minute Box Breathing</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="dialog-breathe" aria-label="Close">✕</button>
+    </div>
+    <div class="breathe-stage">
+      <div class="breathe-circle" id="breathe-circle">
+        <span id="breathe-instruction">Ready</span>
+      </div>
+      <p class="breathe-sub" id="breathe-timer-label">4s Inhale • 4s Hold • 4s Exhale • 4s Hold</p>
+      <div class="breathe-actions">
+        <button type="button" class="btn btn-primary" id="btn-breathe-start">Begin Calm Cycle</button>
+        <button type="button" class="btn btn-ghost" data-close-dialog="dialog-breathe">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 2: Add Upcoming Exam -->
+  <dialog id="dialog-exam" class="modal-dialog" aria-labelledby="exam-dialog-title">
+    <div class="modal-head">
+      <div>
+        <span class="card-kicker">Exam Week Schedule</span>
+        <h2 id="exam-dialog-title">Add Upcoming Exam</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="dialog-exam" aria-label="Close">✕</button>
+    </div>
+    <form id="form-add-exam" class="modal-form">
+      <label class="field-stack">
+        <span>Subject / Course Name</span>
+        <input type="text" id="exam-subject" placeholder="e.g., Operating Systems (CSE316)" required maxlength="60" />
+      </label>
+      <div class="two-col">
+        <label class="field-stack">
+          <span>Exam Date</span>
+          <input type="date" id="exam-date" required />
+        </label>
+        <label class="field-stack">
+          <span>Start Time</span>
+          <input type="time" id="exam-time" value="09:30" required />
+        </label>
+      </div>
+      <label class="field-stack">
+        <span>Prep Confidence (1 = Just Starting, 5 = Ready)</span>
+        <input type="range" id="exam-confidence" min="1" max="5" value="3" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="dialog-exam">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Exam</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG 3: Routine Settings (Profile & Mess Timings) -->
+  <dialog id="dialog-settings" class="modal-dialog" aria-labelledby="settings-title">
+    <div class="modal-head">
+      <div>
+        <span class="card-kicker">Personalize Your Week</span>
+        <h2 id="settings-title">Student &amp; Hostel Settings</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="dialog-settings" aria-label="Close">✕</button>
+    </div>
+    <form id="form-settings" class="modal-form">
+      <div class="two-col">
+        <label class="field-stack">
+          <span>Student Name</span>
+          <input type="text" id="set-name" value="Pirzada Salman" required />
+        </label>
+        <label class="field-stack">
+          <span>Living / Year</span>
+          <input type="text" id="set-meta" value="2nd Year • Hostel" required />
+        </label>
+      </div>
+      <div class="two-col">
+        <label class="field-stack">
+          <span>Daily Water Goal (Glasses)</span>
+          <input type="number" id="set-water-goal" min="4" max="14" value="8" required />
+        </label>
+        <label class="field-stack">
+          <span>Target Daily Study Slots</span>
+          <input type="number" id="set-slot-goal" min="1" max="6" value="3" required />
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="dialog-settings">Cancel</button>
+        <button type="submit" class="btn btn-primary">Update Settings</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- PRINTABLE CP5 PAPER CHECKLIST (Visible on Print) -->
+  <section class="print-sheet" id="print-sheet" aria-hidden="true">
+    <div class="print-header">
+      <div>
+        <p class="print-eyebrow">INT335 • EXAM WEEK WITHOUT THE CRASH • CP5 PAPER PROTOTYPE</p>
+        <h1>EXAM-WEEK ROUTINE CHECKLIST</h1>
+      </div>
+      <div class="print-meta">
+        <div><strong>STUDENT:</strong> <span id="print-student">Pirzada Salman</span></div>
+        <div><strong>DATE:</strong> <span id="print-date">__________</span></div>
+      </div>
+    </div>
+
+    <div class="print-grid">
+      <div class="print-box">
+        <h2>1. DAILY ROUTINE ANCHORS</h2>
+        <ul class="print-checks" id="print-anchors-list"></ul>
+      </div>
+      <div class="print-box">
+        <h2>2. PRIORITY STUDY TASKS (MAX 3)</h2>
+        <ul class="print-checks" id="print-tasks-list"></ul>
+      </div>
+    </div>
+
+    <div class="print-box">
+      <h2>3. FLEXIBLE CATCH-UP SLOT &amp; ADJUSTMENT NOTES</h2>
+      <div id="print-catchup-list"></div>
+      <div class="print-lines">
+        <div></div><div></div><div></div>
+      </div>
+    </div>
+
+    <div class="print-box">
+      <h2>4. END-OF-DAY REVIEW</h2>
+      <p>Energy (1–4): ____ &nbsp;&nbsp; Stress (1–4): ____ &nbsp;&nbsp; Bedtime target: <span id="print-bedtime">23:30</span></p>
+      <p class="print-mantra">Reminder: A missed checkbox is a cue to adjust—not a failure.</p>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
